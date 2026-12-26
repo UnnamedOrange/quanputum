@@ -1,0 +1,51 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { detailPath, paths, resolveRoute } from "../src/routes.ts";
+
+test("the bare site and the hash root share a route", () => {
+  for (const hash of ["", "#", "#/"])
+    assert.deepEqual(resolveRoute(hash), { section: paths.home });
+});
+
+test("every section has a distinct address and round-trips without an ID", () => {
+  const sections = Object.values(paths);
+  assert.equal(new Set(sections).size, sections.length);
+  for (const section of sections) {
+    assert.deepEqual(resolveRoute(section), { section });
+    if (section !== paths.home)
+      assert.deepEqual(resolveRoute(section + "/"), { section });
+  }
+});
+
+test("unknown sections and extra segments never open an unrelated page", () => {
+  for (const hash of [
+    "#docs",
+    "#//",
+    "#/unknown",
+    "#/docs//",
+    "#/docs/extra",
+    "#/constructor",
+    "#/toString",
+  ]) {
+    assert.equal(resolveRoute(hash), undefined, hash);
+  }
+});
+
+test("problem links carry the problem ID and select the library", () => {
+  const hash = detailPath("problem", "inverse-qft");
+  assert.equal(hash, "#/problem/inverse-qft");
+  for (const path of [hash, hash + "/"])
+    assert.deepEqual(resolveRoute(path), {
+      section: paths.problems,
+      id: "inverse-qft",
+    });
+  for (const invalid of [
+    "#/problem",
+    "#/problem/",
+    "#/problem//flip",
+    "#/problem/flip/extra",
+    "#/problem/flip%2Fother",
+    "#/constructor/flip",
+  ])
+    assert.equal(resolveRoute(invalid), undefined, invalid);
+});
