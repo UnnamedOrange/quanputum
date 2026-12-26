@@ -1,6 +1,7 @@
 import { ExternalLink, Search } from "lucide-react";
 import { useState } from "react";
 import { Formula } from "./components/Formula";
+import { GateLink } from "./components/GateLink";
 import "./guide.css";
 import { useLanguage } from "./language";
 import { program } from "./problems/model";
@@ -188,6 +189,7 @@ export function Guide() {
                       <code>
                         qc.{key}({args.join(", ")})
                       </code>
+                      <GateLink gate={key} />
                     </td>
                     <td>{t(name, descriptions[key])}</td>
                   </tr>

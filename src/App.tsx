@@ -3,6 +3,7 @@ import {
   CircuitBoard,
   Settings as Gear,
   Languages,
+  ListChecks,
   Moon,
   Sun,
 } from "lucide-react";
@@ -39,6 +40,11 @@ function App() {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
   }, [lang, dark]);
   const links = [
+    {
+      href: paths.problems,
+      icon: ListChecks,
+      label: t("题库", "Problems"),
+    },
     {
       href: paths.lab,
       icon: CircuitBoard,

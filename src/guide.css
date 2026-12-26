@@ -29,6 +29,16 @@
 .guide .search {
   margin: 14px 0;
 }
+.guide .gate-lesson {
+  display: block;
+  font-size: 13px;
+  color: var(--blue);
+  min-width: fit-content;
+  margin-top: 2px;
+}
+.guide .gate-lesson:hover {
+  text-decoration: underline;
+}
 .guide code {
   color: var(--blue);
 }

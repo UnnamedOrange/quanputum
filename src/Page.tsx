@@ -1,5 +1,6 @@
 import { lazy } from "react";
 import { Guide } from "./Guide";
+import { Library } from "./Library";
 import { hasCopy } from "./lab/drafts";
 import { useLanguage } from "./language";
 import { topics } from "./learning/topics";
@@ -39,6 +40,7 @@ export function Page({ route }: { route: Route | undefined }) {
           return <Workspace key={problem.id} lesson={problem.load()} />;
         break;
       }
+      return <Library />;
     }
   }
   return (
