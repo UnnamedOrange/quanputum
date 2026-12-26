@@ -1,5 +1,5 @@
-import { validate, type Circuit, type Gate } from "./gates.ts";
-import { probability, type State } from "./simulator.ts";
+import { gates, limits, validate, type Circuit, type Gate } from "./gates.ts";
+import { probability, sample, simulate, type State } from "./simulator.ts";
 
 export interface Capabilities {
   readonly name: string;
@@ -27,6 +27,31 @@ export interface QuantumDevice {
   readonly capabilities: Capabilities;
   execute(request: Experiment, signal: AbortSignal): Promise<Measurement>;
 }
+
+// Initialization may add one X per qubit and a separate preparation circuit.
+// The learner's circuit and the preparation are each validated independently.
+const compiledGateLimit = 2 * limits.gates + limits.qubits;
+export function simulateCompiled(circuit: Circuit, basis = 0) {
+  return simulate(circuit, basis, compiledGateLimit);
+}
+
+export const simulator: QuantumDevice = {
+  capabilities: {
+    name: "Statevector",
+    maxQubits: limits.qubits,
+    maxGates: compiledGateLimit,
+    gates: Object.keys(gates) as Gate[],
+    statevector: true,
+    maxShots: 8192,
+  },
+  async execute({ circuit, readout }, signal) {
+    signal.throwIfAborted();
+    const state = simulateCompiled(circuit);
+    return readout.kind === "counts"
+      ? { kind: "counts", counts: sample(state, readout.shots) }
+      : { kind: "statevector", state };
+  },
+};
 
 export async function execute(
   device: QuantumDevice,
