@@ -2,6 +2,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 import { credits } from "./build/credits.ts";
+import { problemSummaries } from "./build/problems.ts";
 
 const runtime = [
   "pyodide.mjs",
@@ -16,6 +17,7 @@ export default defineConfig({
   plugins: [
     react(),
     credits(),
+    problemSummaries(),
     viteStaticCopy({
       targets: [
         ...runtime.map((file) => ({
