@@ -1,6 +1,7 @@
 import { Monitor, Moon, Sun } from "lucide-react";
 import { Dialog } from "../components/Common";
 import { useLanguage } from "../language";
+import { Backup } from "./Backup";
 import { fontSizes, themes, type FontSize } from "./model";
 import { useEditorPreferences, useTheme } from "./preferences";
 import "./settings.css";
@@ -72,6 +73,7 @@ export function Settings({ close }: { close?: () => void }) {
           />
         </label>
       </section>
+      <Backup />
     </div>
   );
   const title = t("设置", "Settings");
