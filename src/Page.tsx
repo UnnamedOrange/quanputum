@@ -3,6 +3,7 @@ import { Guide } from "./Guide";
 import { History } from "./History";
 import { Home } from "./Home";
 import { Library } from "./Library";
+import { Changelog } from "./changelog/Changelog";
 import { hasCopy } from "./lab/drafts";
 import { useLanguage } from "./language";
 import { topics } from "./learning/topics";
@@ -47,6 +48,8 @@ export function Page({ route }: { route: Route | undefined }) {
     }
     case paths.history:
       return <History id={route.id} />;
+    case paths.changelog:
+      return <Changelog />;
   }
   return (
     <main className="wrap empty">

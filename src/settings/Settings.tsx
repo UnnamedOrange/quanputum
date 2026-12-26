@@ -1,4 +1,5 @@
 import { Monitor, Moon, Sun } from "lucide-react";
+import { ChangelogLink } from "../changelog/Changelog";
 import { Dialog } from "../components/Common";
 import { useLanguage } from "../language";
 import { Backup } from "./Backup";
@@ -74,6 +75,9 @@ export function Settings({ close }: { close?: () => void }) {
         </label>
       </section>
       <Backup />
+      <section>
+        <ChangelogLink inSettings onNavigate={close} />
+      </section>
     </div>
   );
   const title = t("设置", "Settings");

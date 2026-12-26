@@ -1,4 +1,5 @@
 import { CodeXml } from "lucide-react";
+import { ChangelogLink } from "./changelog/Changelog";
 import "./footer.css";
 import { useLanguage } from "./language";
 
@@ -12,6 +13,7 @@ export function Footer() {
         <span>
           © 2026 <a href="https://github.com/UnnamedOrange">UnnamedOrange</a>
         </span>
+        <ChangelogLink />
         <a href={repository}>
           <CodeXml />
           {t("源代码", "Source code")}
