@@ -1,17 +1,27 @@
-import { Languages, Moon, Sun } from "lucide-react";
-import { useLayoutEffect } from "react";
+import { BookOpen, Languages, Moon, Sun } from "lucide-react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Footer } from "./Footer";
+import { Page } from "./Page";
 import "./app.css";
 import { applyIdentity } from "./identity";
 import { useLanguage } from "./language";
-import { paths } from "./routes";
+import { paths, resolveRoute } from "./routes";
 import { useTheme } from "./settings/preferences";
 import { useStorageWarning } from "./storage";
 
 function App() {
+  const [route, setRoute] = useState(() => resolveRoute(location.hash));
   const { dark, setTheme } = useTheme();
   const { lang, t, setLang, brand } = useLanguage();
   const warning = useStorageWarning();
+  useEffect(() => {
+    const change = () => {
+      setRoute(resolveRoute(location.hash));
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", change);
+    return () => window.removeEventListener("hashchange", change);
+  }, []);
   useLayoutEffect(() => {
     applyIdentity(lang);
     document.documentElement.dataset.theme = dark ? "dark" : "light";
@@ -29,6 +39,14 @@ function App() {
             {brand}
           </a>
           <div className="tools">
+            <a
+              href={paths.guide}
+              aria-current={route?.section === paths.guide ? "page" : undefined}
+              aria-label={t("编程手册", "Guide")}
+            >
+              <BookOpen />
+              <span>{t("编程手册", "Guide")}</span>
+            </a>
             <button
               className="row lang"
               aria-label={t("Switch to English", "切换为中文")}
@@ -57,6 +75,7 @@ function App() {
           )}
         </p>
       )}
+      <Page route={route} />
       <Footer />
     </>
   );
