@@ -1,0 +1,11 @@
+## macOS
+.DS_Store
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+
+## Windows
+[Dd]esktop.ini
+Thumbs.db
+$RECYCLE.BIN/
