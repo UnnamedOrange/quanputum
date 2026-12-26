@@ -1,0 +1,199 @@
+.primary,
+.secondary {
+  font-size: 14px;
+  font-weight: 600;
+  justify-content: center;
+  width: fit-content;
+  padding: 0 16px;
+  min-height: 38px;
+  border-radius: var(--radius-control);
+  white-space: nowrap;
+}
+.primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 3px 8px #316ef119;
+}
+.primary:not(:disabled):hover {
+  background: var(--primary-hover);
+  color: var(--on-primary);
+}
+.secondary {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+}
+.panel,
+dialog {
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.icon {
+  color: var(--muted);
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+  border-radius: 7px;
+}
+.icon:hover,
+.secondary:not(:disabled):hover {
+  background: var(--soft);
+}
+.link,
+.selected {
+  color: var(--blue);
+}
+.link {
+  font-size: 14px;
+  font-weight: 500;
+}
+.link:hover {
+  text-decoration: underline;
+}
+.muted,
+small {
+  color: var(--muted);
+}
+.mono,
+code,
+pre {
+  font-family: var(--font-code);
+  font-variant-numeric: tabular-nums;
+}
+.level {
+  display: inline-flex;
+  justify-content: center;
+  font-size: 12px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  border-radius: 6px;
+  font-weight: 550;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+.level0,
+.success,
+.solved {
+  color: var(--green);
+}
+.level1,
+.attempted {
+  color: var(--gold);
+}
+.level2,
+.danger {
+  color: var(--red);
+}
+.status {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 18px;
+  block-size: 18px;
+  flex: none;
+  vertical-align: middle;
+  color: var(--muted);
+}
+.status.solved {
+  color: var(--panel);
+  background: var(--green);
+  border-radius: 50%;
+  padding: 2px;
+}
+.status.solved svg.lucide {
+  width: 14px;
+  height: 14px;
+  stroke-width: 3;
+}
+.status.attempted {
+  color: var(--gold);
+}
+dialog {
+  width: min(560px, 94vw);
+  max-height: 88dvh;
+  color: var(--ink);
+  padding: 0;
+}
+dialog::backdrop {
+  background: #0d162955;
+  backdrop-filter: blur(3px);
+}
+.track {
+  height: 6px;
+  border-radius: 6px;
+  background: var(--track);
+  overflow: hidden;
+}
+.track > div {
+  height: 100%;
+  background: currentColor;
+}
+.tag,
+.limits code,
+kbd {
+  background: var(--faint);
+  border-radius: 5px;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 2px 8px;
+}
+.dialog-inner p {
+  line-height: 1.85;
+  margin: 18px 0;
+  color: var(--text);
+  font-size: 15px;
+}
+.dialog-inner {
+  padding: 24px;
+}
+
+.confirmation-actions {
+  margin-top: 18px;
+  justify-content: flex-end;
+}
+dialog {
+  overscroll-behavior: contain;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+@media (pointer: coarse) {
+  .icon {
+    width: 38px;
+    height: 40px;
+  }
+  .primary,
+  .secondary {
+    min-height: 42px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: open-dialog 140ms ease-out;
+  }
+  @keyframes open-dialog {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@media (horizontal-viewport-segments: 2) {
+  dialog {
+    max-width: calc(
+      env(viewport-segment-width 1 0, 50vw) - 2 * var(--pane-inset) -
+        env(safe-area-inset-right)
+    );
+    margin-inline-end: calc(var(--pane-inset) + env(safe-area-inset-right));
+  }
+  .dialog-inner {
+    padding: 18px;
+  }
+}
