@@ -134,3 +134,29 @@ export function submit(problem: Problem, source: string, language: Language) {
 export function cancel(id: string) {
   queue.cancel(id);
 }
+
+// Commit the imported records in one transaction. Existing IDs win.
+export async function mergeJournal(records: Submission[], solved: string[]) {
+  const db = await ready;
+  const existing = new Set(snapshot.attempts.map((s) => s.id));
+  const additions = records.filter((s) => !existing.has(s.id));
+  if (!additions.length && !solved.some((id) => !snapshot.solved.includes(id)))
+    return;
+  if (!db) throw Error("Storage unavailable");
+  if (snapshot.attempts.length + additions.length > historyLimit)
+    throw Error("History capacity exceeded");
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(["submissions", "solved"], "readwrite");
+    tx.oncomplete = () => resolve();
+    tx.onabort = () => reject(tx.error);
+    const store = tx.objectStore("submissions");
+    for (const entry of additions) store.add(entry);
+    for (const id of solved) tx.objectStore("solved").put(true, id);
+  });
+  announce({
+    attempts: [...snapshot.attempts, ...additions].sort(
+      (a, b) => b.time - a.time,
+    ),
+    solved: [...new Set([...snapshot.solved, ...solved])],
+  });
+}
