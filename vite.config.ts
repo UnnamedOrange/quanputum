@@ -23,6 +23,42 @@ export default defineConfig({
           dest: "python",
           rename: { stripBase: true as const },
         })),
+        {
+          src: "node_modules/mathjax/tex-svg.js",
+          dest: "mathjax",
+          rename: { stripBase: true, name: "tex-svg.js" },
+        },
+        {
+          src: "node_modules/mathjax/input/tex/extensions/*.js",
+          dest: "mathjax/input/tex/extensions",
+          rename: { stripBase: true },
+        },
+        ...["bbm", "bboldx", "dsfont", "mhchem"].map((name) => ({
+          src:
+            "node_modules/@mathjax/mathjax-" + name + "-font-extension/svg.js",
+          dest: "mathjax/fonts/mathjax-" + name + "-font-extension",
+          rename: { stripBase: true as const },
+        })),
+        {
+          src: "node_modules/@mathjax/mathjax-newcm-font/svg/dynamic/*.js",
+          dest: "mathjax/fonts/mathjax-newcm-font/svg/dynamic",
+          rename: { stripBase: true },
+        },
+        {
+          src: "node_modules/mathjax/sre/speech-worker.js",
+          dest: "mathjax/sre",
+          rename: { stripBase: true },
+        },
+        {
+          src: "node_modules/mathjax/sre/mathmaps/*.json",
+          dest: "mathjax/sre/mathmaps",
+          rename: { stripBase: true },
+        },
+        {
+          src: "node_modules/mathjax/ui/safe.js",
+          dest: "mathjax/ui",
+          rename: { stripBase: true },
+        },
       ],
     }),
   ],
