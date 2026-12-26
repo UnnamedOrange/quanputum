@@ -1,0 +1,115 @@
+.trace {
+  padding: 0 18px 18px;
+}
+.step {
+  padding: 8px 0;
+  gap: 12px;
+  font-size: 13px;
+}
+.step .mono {
+  overflow: auto;
+  color: var(--blue);
+}
+.step .row {
+  flex-shrink: 0;
+}
+.wire-scroll {
+  overflow-x: auto;
+  background: var(--faint);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  max-height: 450px;
+}
+.wires {
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  width: max-content;
+  min-width: 100%;
+  padding: 0 22px 0 44px;
+}
+.wire {
+  position: absolute;
+  left: 40px;
+  right: 0;
+  height: 1px;
+  background: var(--muted);
+  opacity: 0.78;
+}
+.wire span {
+  position: absolute;
+  left: -29px;
+  top: -11px;
+  font-size: 13px;
+}
+.gate {
+  position: relative;
+  color: var(--blue);
+  flex-shrink: 0;
+  line-height: 1;
+}
+.gate:hover,
+.gate[aria-pressed="true"] {
+  background: #3679fe15;
+}
+.gate.future {
+  opacity: 0.42;
+}
+.trace input[type="range"] {
+  width: 100%;
+  height: 4px;
+  cursor: pointer;
+  margin: 14px 0 0;
+}
+.state-tools {
+  margin: 16px 0;
+  color: var(--text);
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.state-tools select,
+.state-tools button {
+  font-size: 13px;
+  min-height: 32px;
+  padding: 0 9px;
+}
+.state-grid {
+  overflow: auto;
+  max-height: 300px;
+}
+.state-grid th {
+  position: sticky;
+  top: 0;
+}
+.state-grid .track {
+  min-width: 48px;
+  display: inline-block;
+  flex-grow: 1;
+}
+.state-grid .track span {
+  height: 100%;
+  background: var(--blue);
+  display: block;
+}
+.state-grid td,
+.state-grid th {
+  padding: 8px 10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.state-grid td .row {
+  justify-content: flex-end;
+}
+
+@media (pointer: coarse) {
+  .state-tools select {
+    font-size: 16px;
+  }
+  .state-tools button,
+  .state-tools select {
+    min-height: 40px;
+  }
+  .trace input[type="range"] {
+    height: 24px;
+  }
+}
