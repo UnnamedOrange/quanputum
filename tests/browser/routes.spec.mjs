@@ -38,3 +38,20 @@ test("bad routes have a working home link", async ({ page }) => {
     await expect(page.locator("main.wrap.empty")).toHaveCount(0);
   }
 });
+
+test("a missing submission keeps the history route and can return to the library", async ({
+  page,
+}) => {
+  await page.goto("#/submission/missing");
+  await expect(page.locator('header a[aria-current="page"]')).toHaveAttribute(
+    "href",
+    "#/history",
+  );
+  await expect(page.getByText("找不到该记录。")).toBeVisible();
+  await page.locator('main a[href="#/problems"]').click();
+  await expect(page.locator('header a[aria-current="page"]')).toHaveAttribute(
+    "href",
+    "#/problems",
+  );
+  await expect(page.getByRole("searchbox")).toBeVisible();
+});

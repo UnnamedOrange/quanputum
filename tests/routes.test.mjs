@@ -50,6 +50,20 @@ test("problem links carry the problem ID and select the library", () => {
     assert.equal(resolveRoute(invalid), undefined, invalid);
 });
 
+test("submission links preserve the full ID and select history", () => {
+  const id = "A17c403b-45cc-40ec-b779-08b83e8106d4";
+  const hash = detailPath("submission", id);
+  assert.equal(hash, "#/submission/" + id);
+  assert.deepEqual(resolveRoute(hash), { section: paths.history, id });
+  for (const invalid of [
+    "#/submission",
+    "#/submission/",
+    hash + "/extra",
+    "#/history/" + id,
+  ])
+    assert.equal(resolveRoute(invalid), undefined, invalid);
+});
+
 test("guided experiments keep the lab active", () => {
   const route = detailPath("learn", "mixture");
   assert.equal(route, "#/learn/mixture");
