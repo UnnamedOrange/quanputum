@@ -5,9 +5,10 @@ import {
   Runtime,
   type GoToLine,
 } from "../components/Console";
+import { Trace } from "../components/Trace";
 import { Verdict } from "../components/Verdict";
 import { useLanguage } from "../language";
-import type { Problem } from "../problems/model";
+import type { Example, Problem } from "../problems/model";
 import type { Submission } from "../submissions/queue";
 import { Feedback } from "./Lesson";
 import type { Report } from "./useRunner";
@@ -15,6 +16,7 @@ import type { Report } from "./useRunner";
 export function Result({
   report,
   problem,
+  example,
   stale,
   submission,
   goToLine,
@@ -22,6 +24,7 @@ export function Result({
   goToLine: GoToLine;
   problem?: Problem;
   report?: Report;
+  example?: Example;
   stale: boolean;
   submission?: Submission;
 }) {
@@ -62,6 +65,14 @@ export function Result({
           error={report.error}
           line={report.line}
           goToLine={stale ? undefined : goToLine}
+        />
+      )}
+      {report?.circuit && (
+        <Trace
+          circuit={report.circuit}
+          basis={example?.basis}
+          prepare={example?.prepare}
+          finalState={report.state}
         />
       )}
     </section>

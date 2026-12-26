@@ -7,6 +7,7 @@ import { cancel, useJournal } from "../submissions/journal";
 import { active, failed, passed, type Submission } from "../submissions/queue";
 import { verdict } from "../submissions/verdict";
 import "./console.css";
+import { Trace } from "./Trace";
 import { Verdict } from "./Verdict";
 
 function explain(issue: Violation, t: Text) {
@@ -219,6 +220,16 @@ export function CaseResults({
           <summary>{t("程序输出", "Program output")}</summary>
           <pre>{entry.output}</pre>
         </details>
+      )}
+      {outcome && (
+        <Trace
+          key={index}
+          circuit={outcome.circuit}
+          basis={example.basis}
+          prepare={example.prepare}
+          expected={outcome.expected}
+          finalState={outcome.actual}
+        />
       )}
     </section>
   );
