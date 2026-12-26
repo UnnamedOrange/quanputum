@@ -9,13 +9,15 @@ import { paths, resolveRoute } from "./routes";
 import { Settings } from "./settings/Settings";
 import { useTheme } from "./settings/preferences";
 import { useStorageWarning } from "./storage";
+import { useJournal } from "./submissions/journal";
 
 function App() {
   const [route, setRoute] = useState(() => resolveRoute(location.hash));
   const { dark, setTheme } = useTheme();
   const [settings, showSettings] = useState(false);
   const { lang, t, setLang, brand } = useLanguage();
-  const warning = useStorageWarning();
+  const journal = useJournal();
+  const warning = useStorageWarning() || journal.temporary;
   useEffect(() => {
     const change = () => {
       showSettings(false);
