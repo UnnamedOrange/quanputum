@@ -1,5 +1,12 @@
-import { BookOpen, Settings as Gear, Languages, Moon, Sun } from "lucide-react";
-import { useEffect, useLayoutEffect, useState } from "react";
+import {
+  BookOpen,
+  CircuitBoard,
+  Settings as Gear,
+  Languages,
+  Moon,
+  Sun,
+} from "lucide-react";
+import { Suspense, useEffect, useLayoutEffect, useState } from "react";
 import { Footer } from "./Footer";
 import { Page } from "./Page";
 import "./app.css";
@@ -31,6 +38,13 @@ function App() {
     applyIdentity(lang);
     document.documentElement.dataset.theme = dark ? "dark" : "light";
   }, [lang, dark]);
+  const links = [
+    {
+      href: paths.lab,
+      icon: CircuitBoard,
+      label: t("实验室", "Lab"),
+    },
+  ];
   const theme = dark ? t("浅色模式", "Light mode") : t("深色模式", "Dark mode");
   return (
     <>
@@ -43,6 +57,18 @@ function App() {
             />
             {brand}
           </a>
+          <nav>
+            {links.map(({ href, icon: Icon, label }) => (
+              <a
+                key={href}
+                aria-current={route?.section === href ? "page" : undefined}
+                href={href}
+              >
+                <Icon />
+                {label}
+              </a>
+            ))}
+          </nav>
           <div className="tools">
             <a
               href={paths.guide}
@@ -93,7 +119,15 @@ function App() {
           )}
         </p>
       )}
-      <Page route={route} />
+      <Suspense
+        fallback={
+          <main aria-busy="true" className="empty">
+            {t("加载中…", "Loading…")}
+          </main>
+        }
+      >
+        <Page route={route} />
+      </Suspense>
       <Footer />
       {settings && <Settings close={() => showSettings(false)} />}
     </>

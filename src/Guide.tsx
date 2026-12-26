@@ -6,6 +6,7 @@ import { useLanguage } from "./language";
 import { program } from "./problems/model";
 import { timeLimitSeconds } from "./python/run";
 import { gates, limits, type Gate } from "./quantum/gates";
+import { paths } from "./routes";
 
 const descriptions: Record<Gate, string> = {
   id: "Identity",
@@ -76,6 +77,15 @@ export function Guide() {
             )}
           </p>
           <pre>{demo}</pre>
+          <p>
+            {t(
+              "在实验室选 3 个量子比特，载入 GHZ 示例并运行。点电路图中的门，逐步检查非零行。最后采样时，000 和 111 的次数会有波动，其他结果不应出现。",
+              "In the lab, choose 3 qubits, load GHZ and run. Select gates on the diagram to inspect the nonzero rows step by step. Sample at the end. Counts of 000 and 111 will vary, but no other outcome should appear.",
+            )}
+          </p>
+          <a className="link" href={paths.lab}>
+            {t("打开实验室", "Open lab")} →
+          </a>
           <h3>{t("参数与位序", "Parameters and bit order")}</h3>
           <p>
             {t(
