@@ -52,6 +52,7 @@ test("localized pages fit small viewports and typeset equations without external
       ["#/problem/qft", ".equation mjx-container"],
       ["#/settings", ".settings"],
       ["#/lab/experiments", ".directory-entry"],
+      ["#/changelog", ".changelog"],
       ["#/problems", ".listing"],
       ["#/", ".chapter"],
     ]) {
@@ -123,4 +124,22 @@ test("a dual viewport separates the problem and editor around the fold", async (
   await expect(page.locator(".cm-lineWrapping")).toBeVisible();
   const { left, right } = await separatePanes(page, ".task", ".coding");
   expect(left.y).toEqual(right.y);
+});
+
+test("the hinge stays clear of history, test results and changelog entries", async ({
+  page,
+}) => {
+  await openDualScreen(page, "#/history");
+  await separatePanes(page, "h1", ".empty a");
+  await page.locator(".empty a").click();
+  await separatePanes(page, ".filters", ".listing");
+  await page.locator("tbody a").first().click();
+  await solve(page);
+  await page.locator('nav a[href="#/history"]').click();
+  await separatePanes(page, ".history-filters", ".history");
+  await page.locator("tbody a").first().click();
+  await separatePanes(page, ".snapshot pre", ".snapshot .console");
+  await page.locator(".settings-toggle").click();
+  await page.locator('dialog a[href="#/changelog"]').click();
+  await separatePanes(page, ".changelog time", ".changelog ul");
 });
