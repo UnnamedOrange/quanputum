@@ -1,5 +1,6 @@
 import { Languages, Moon, Sun } from "lucide-react";
 import { useLayoutEffect } from "react";
+import { Footer } from "./Footer";
 import "./app.css";
 import { applyIdentity } from "./identity";
 import { useLanguage } from "./language";
@@ -56,6 +57,7 @@ function App() {
           )}
         </p>
       )}
+      <Footer />
     </>
   );
 }
