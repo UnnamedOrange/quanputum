@@ -1,8 +1,10 @@
+import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Diagnostic } from "../execution";
 import type { Text } from "../language";
 import { useLanguage } from "../language";
 import type { Violation } from "../problems/judge";
+import { detailPath } from "../routes";
 import { cancel, useJournal } from "../submissions/journal";
 import { active, failed, passed, type Submission } from "../submissions/queue";
 import { verdict } from "../submissions/verdict";
@@ -83,11 +85,13 @@ export function CaseResults({
   entry,
   children,
   stale = false,
+  showLink = false,
   goToLine,
 }: {
   entry: Submission;
   children?: ReactNode;
   stale?: boolean;
+  showLink?: boolean;
   goToLine?: GoToLine;
 }) {
   const { t } = useLanguage();
@@ -153,6 +157,12 @@ export function CaseResults({
             <button className="link" onClick={() => cancel(entry.id)}>
               {t("取消评测", "Cancel")}
             </button>
+          )}
+          {showLink && (
+            <a className="link" href={detailPath("submission", entry.id)}>
+              {t("提交详情", "Details")}
+              <ArrowUpRight />
+            </a>
           )}
         </div>
       </div>

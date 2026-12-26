@@ -35,6 +35,7 @@ export function Result({
         key={submission.id}
         entry={submission}
         stale={stale}
+        showLink
         goToLine={goToLine}
       >
         {!stale && problem && <Feedback problem={problem} entry={submission} />}

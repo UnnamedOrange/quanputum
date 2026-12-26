@@ -2,6 +2,7 @@ import {
   BookOpen,
   CircuitBoard,
   Settings as Gear,
+  History,
   Languages,
   ListChecks,
   Moon,
@@ -18,6 +19,7 @@ import { Settings } from "./settings/Settings";
 import { useTheme } from "./settings/preferences";
 import { useStorageWarning } from "./storage";
 import { useJournal } from "./submissions/journal";
+import { active } from "./submissions/queue";
 
 function App() {
   const [route, setRoute] = useState(() => resolveRoute(location.hash));
@@ -25,6 +27,7 @@ function App() {
   const [settings, showSettings] = useState(false);
   const { lang, t, setLang, brand } = useLanguage();
   const journal = useJournal();
+  const pending = journal.attempts.filter((r) => active(r.status)).length;
   const warning = useStorageWarning() || journal.temporary;
   useEffect(() => {
     const change = () => {
@@ -50,6 +53,11 @@ function App() {
       icon: CircuitBoard,
       label: t("实验室", "Lab"),
     },
+    {
+      href: paths.history,
+      icon: History,
+      label: t("提交记录", "Submissions"),
+    },
   ];
   const theme = dark ? t("浅色模式", "Light mode") : t("深色模式", "Dark mode");
   return (
@@ -72,6 +80,9 @@ function App() {
               >
                 <Icon />
                 {label}
+                {href === paths.history && pending > 0 && (
+                  <strong className="badge">{pending}</strong>
+                )}
               </a>
             ))}
           </nav>

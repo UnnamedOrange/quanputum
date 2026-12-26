@@ -1,5 +1,6 @@
 import { lazy } from "react";
 import { Guide } from "./Guide";
+import { History } from "./History";
 import { Library } from "./Library";
 import { hasCopy } from "./lab/drafts";
 import { useLanguage } from "./language";
@@ -42,6 +43,8 @@ export function Page({ route }: { route: Route | undefined }) {
       }
       return <Library />;
     }
+    case paths.history:
+      return <History id={route.id} />;
   }
   return (
     <main className="wrap empty">

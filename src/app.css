@@ -65,6 +65,19 @@ header nav a[aria-current] {
 header a[aria-current] {
   color: var(--blue);
 }
+.badge {
+  position: absolute;
+  inset-inline-start: calc(100% + 4px);
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: var(--blue);
+  color: var(--panel);
+  font-size: 11px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
 .tools {
   margin-left: auto;
   gap: 12px;
@@ -116,6 +129,10 @@ header a[aria-current] {
   header nav a {
     font-size: 13px;
   }
+  .badge {
+    inset-inline-start: auto;
+    inset-inline-end: calc(100% + 3px);
+  }
   main.wrap {
     padding-top: 18px;
   }
@@ -161,6 +178,9 @@ header a[aria-current] {
   }
   .brand {
     gap: 4px;
+  }
+  .badge {
+    padding-inline: 2px;
   }
 }
 @media (pointer: coarse) {
