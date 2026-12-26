@@ -1,0 +1,58 @@
+.python {
+  min-width: 0;
+}
+.python .cm-editor {
+  font-size: inherit;
+  background: var(--panel);
+  color: var(--ink);
+  height: clamp(260px, 33vh, 500px);
+  resize: vertical;
+  overflow: hidden;
+  min-height: 150px;
+}
+.python .cm-content {
+  caret-color: var(--blue);
+  padding: 14px 0;
+}
+.python .cm-line {
+  padding: 0 14px;
+}
+.python .cm-scroller {
+  font-family: var(--font-code);
+  line-height: 1.7;
+}
+.python .cm-gutters {
+  padding: 0 4px 0 12px;
+  border: 0;
+  background: var(--panel);
+  color: var(--muted);
+}
+.python .cm-gutters .cm-gutter {
+  padding: 0;
+}
+.python .cm-activeLine,
+.python .cm-activeLineGutter {
+  background: var(--soft);
+}
+.python .cm-editor.cm-focused {
+  outline: none;
+}
+.python .cm-tooltip {
+  background: var(--panel);
+  color: var(--text);
+  border-color: var(--line);
+}
+.python .cm-tooltip-autocomplete > ul > li[aria-selected] {
+  background: var(--blue);
+  color: var(--panel);
+}
+
+@media (pointer: coarse) {
+  .python .cm-editor {
+    font-size: max(16px, 1em);
+    resize: none;
+  }
+  .python .cm-scroller {
+    overscroll-behavior-x: contain;
+  }
+}
