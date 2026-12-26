@@ -1,0 +1,33 @@
+.review {
+  margin: 14px 0;
+  width: fit-content;
+}
+.feedback {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--faint);
+  overflow-wrap: anywhere;
+}
+.feedback p {
+  margin: 10px 0 0;
+  line-height: 1.8;
+}
+.feedback .review {
+  margin: 8px 0 0;
+}
+.feedback summary {
+  color: var(--blue);
+  font-weight: 500;
+}
+.feedback strong,
+.feedback svg {
+  color: var(--blue);
+}
+.feedback small {
+  display: block;
+  margin-top: 3px;
+  color: var(--text);
+}
+.feedback:hover strong {
+  text-decoration: underline;
+}
