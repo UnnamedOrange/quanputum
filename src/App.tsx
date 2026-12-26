@@ -6,6 +6,7 @@ import {
   Languages,
   ListChecks,
   Moon,
+  Route,
   Sun,
 } from "lucide-react";
 import { Suspense, useEffect, useLayoutEffect, useState } from "react";
@@ -14,6 +15,7 @@ import { Page } from "./Page";
 import "./app.css";
 import { applyIdentity } from "./identity";
 import { useLanguage } from "./language";
+import { CourseTrail } from "./learning/CourseTrail";
 import { paths, resolveRoute } from "./routes";
 import { Settings } from "./settings/Settings";
 import { useTheme } from "./settings/preferences";
@@ -43,6 +45,11 @@ function App() {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
   }, [lang, dark]);
   const links = [
+    {
+      href: paths.home,
+      icon: Route,
+      label: t("学习路径", "Learn"),
+    },
     {
       href: paths.problems,
       icon: ListChecks,
@@ -143,6 +150,11 @@ function App() {
           </main>
         }
       >
+        {route &&
+          route.section !== paths.home &&
+          !(route.section === paths.problems && route.id) && (
+            <CourseTrail route={route} />
+          )}
         <Page route={route} />
       </Suspense>
       <Footer />

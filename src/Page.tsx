@@ -1,6 +1,7 @@
 import { lazy } from "react";
 import { Guide } from "./Guide";
 import { History } from "./History";
+import { Home } from "./Home";
 import { Library } from "./Library";
 import { hasCopy } from "./lab/drafts";
 import { useLanguage } from "./language";
@@ -20,6 +21,7 @@ export function Page({ route }: { route: Route | undefined }) {
   const { t } = useLanguage();
   switch (route?.section) {
     case paths.home:
+      return <Home />;
     case paths.guide:
       return <Guide />;
     case paths.settings:
