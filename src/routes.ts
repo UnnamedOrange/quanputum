@@ -5,6 +5,7 @@ export const paths = {
   lab: "#/lab",
   problems: "#/problems",
   history: "#/history",
+  changelog: "#/changelog",
 } as const;
 
 type Section = (typeof paths)[keyof typeof paths];
