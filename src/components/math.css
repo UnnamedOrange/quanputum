@@ -1,0 +1,31 @@
+.formula {
+  overflow-wrap: break-word;
+}
+.formula .ket {
+  white-space: nowrap;
+}
+.formula mjx-container[jax="SVG"] {
+  font-size: 105%;
+  color: var(--ink);
+  max-width: 100%;
+}
+.formula mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 0.8em 0;
+  padding: 6px 0;
+}
+.formula mjx-container[display="true"] > svg {
+  max-width: none;
+}
+.equation {
+  padding: 6px 10px;
+  background: var(--faint);
+  border-radius: var(--radius-control);
+  margin: 14px 0;
+  min-width: 0;
+}
+.equation mjx-container[display="true"] {
+  margin: 0.3em 0;
+  font-size: 113%;
+}
