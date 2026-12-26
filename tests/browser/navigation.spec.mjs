@@ -18,6 +18,48 @@ function bounds(page, selector) {
   );
 }
 
+for (const locale of ["zh-CN", "en"]) {
+  test.describe(locale, () => {
+    test.use({ locale });
+
+    test("the header stays aligned between long pages, short pages and dialogs", async ({
+      page,
+    }) => {
+      await page.goto("#/problems");
+      for (const width of [1440, 871, 390, 320]) {
+        await page.setViewportSize({ width, height: 844 });
+        await expect(page.locator(".filters")).toBeVisible();
+        const initial = await bounds(page, header);
+        for (const [route, target] of [
+          ["history", ".empty h3"],
+          ["lab", ".cm-content"],
+          ["", ".chapter"],
+          ["docs", ".guide"],
+          ["problems", ".filters"],
+        ]) {
+          const link = page.locator(
+            `header :is(nav, .tools) a[href="#/${route}"]`,
+          );
+          await link.click();
+          await expect(link).toHaveAttribute("aria-current", "page");
+          await expect(page.locator(target).first()).toBeVisible();
+          expect(await bounds(page, header), `${route} at ${width}`).toEqual(
+            initial,
+          );
+          if (route === "history" || route === "problems") {
+            await page.locator(".settings-toggle").click();
+            await expect(page.getByRole("dialog")).toBeVisible();
+            expect(await bounds(page, header)).toEqual(initial);
+            await page.keyboard.press("Escape");
+            await expect(page.getByRole("dialog")).toHaveCount(0);
+            expect(await bounds(page, header)).toEqual(initial);
+          }
+        }
+      }
+    });
+  });
+}
+
 test("search results keep the same problem columns, including an empty list", async ({
   page,
 }) => {
