@@ -1,6 +1,7 @@
 export const paths = {
   home: "#/",
   guide: "#/docs",
+  settings: "#/settings",
   problems: "#/problems",
 } as const;
 

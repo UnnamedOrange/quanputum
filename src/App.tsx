@@ -1,4 +1,4 @@
-import { BookOpen, Languages, Moon, Sun } from "lucide-react";
+import { BookOpen, Settings as Gear, Languages, Moon, Sun } from "lucide-react";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { Footer } from "./Footer";
 import { Page } from "./Page";
@@ -6,16 +6,19 @@ import "./app.css";
 import { applyIdentity } from "./identity";
 import { useLanguage } from "./language";
 import { paths, resolveRoute } from "./routes";
+import { Settings } from "./settings/Settings";
 import { useTheme } from "./settings/preferences";
 import { useStorageWarning } from "./storage";
 
 function App() {
   const [route, setRoute] = useState(() => resolveRoute(location.hash));
   const { dark, setTheme } = useTheme();
+  const [settings, showSettings] = useState(false);
   const { lang, t, setLang, brand } = useLanguage();
   const warning = useStorageWarning();
   useEffect(() => {
     const change = () => {
+      showSettings(false);
       setRoute(resolveRoute(location.hash));
       window.scrollTo(0, 0);
     };
@@ -64,6 +67,19 @@ function App() {
             >
               {dark ? <Sun /> : <Moon />}
             </button>
+            <button
+              className="icon settings-toggle"
+              aria-haspopup="dialog"
+              aria-label={t("设置", "Settings")}
+              title={t("设置", "Settings")}
+              onClick={() =>
+                route?.section === paths.settings
+                  ? window.scrollTo(0, 0)
+                  : showSettings(true)
+              }
+            >
+              <Gear />
+            </button>
           </div>
         </div>
       </header>
@@ -77,6 +93,7 @@ function App() {
       )}
       <Page route={route} />
       <Footer />
+      {settings && <Settings close={() => showSettings(false)} />}
     </>
   );
 }
