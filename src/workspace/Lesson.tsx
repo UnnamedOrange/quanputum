@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Formula } from "../components/Formula";
 import { useLanguage } from "../language";
+import { StudySuggestion } from "../learning/StudyLinks";
 import { numberOf, problems, problemsById } from "../problems";
 import { nextLesson, type Problem } from "../problems/model";
 import { detailPath, paths } from "../routes";
@@ -51,6 +52,7 @@ export function Feedback({
   const next = nextLesson(problems, solved, problem.id);
   return next ? (
     <>
+      <StudySuggestion exercise={next.id} />
       <a className="feedback row between" href={detailPath("problem", next.id)}>
         <div>
           <strong>

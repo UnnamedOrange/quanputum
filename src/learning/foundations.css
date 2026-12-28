@@ -1,0 +1,327 @@
+.foundations {
+  --reading-size: 15px;
+}
+.study-label {
+  font-size: 13px;
+  color: var(--blue);
+  line-height: 1.6;
+}
+.study-lab .study-title {
+  font-size: 20px;
+  line-height: 1.5;
+  margin-top: 5px;
+}
+.study-nav a:first-child {
+  font-weight: 600;
+}
+.study-nav .link svg {
+  width: 15px;
+}
+.study-question,
+.prediction p,
+.try-it,
+.study-content p {
+  line-height: 1.8;
+  color: var(--text);
+  font-size: var(--reading-size);
+}
+.study-question {
+  font-weight: 550;
+  margin-top: 12px;
+}
+.try-it {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.study-bench {
+  overflow: hidden;
+}
+.study-bench .discovery {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.study-bench .bloch-pair {
+  padding: 12px 18px;
+  gap: 16px;
+}
+.study-bench .spin-info {
+  font-size: 14px;
+}
+.study-bench .state-data {
+  gap: 10px;
+}
+.study-bench .column-vector {
+  font-size: clamp(13px, 3cqi, 17px);
+}
+.study-bench .spin-legend {
+  font-size: 13px;
+}
+.study-bench .trial-note {
+  font-size: 14px;
+  padding: 14px 18px;
+}
+.study-bench .bloch-globe {
+  max-width: 255px;
+}
+.prediction,
+.study-content {
+  padding: 20px 22px;
+}
+.prediction h2,
+.study-content h2 {
+  line-height: 1.52;
+}
+.study-content p {
+  margin-block: 12px 16px;
+}
+.study-reading h2 {
+  font-size: 16px;
+}
+.prediction p {
+  margin-top: 10px;
+}
+.prediction h2 {
+  font-size: 17px;
+}
+.prediction-choices {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.prediction-choices button {
+  background: var(--faint);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  min-height: 38px;
+  padding: 7px 12px;
+  color: var(--text);
+  font-size: 14px;
+  text-align: left;
+  line-height: 1.5;
+}
+.prediction-choices button:hover,
+.prediction-choices button[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.prediction [role="status"] p {
+  font-size: 14px;
+  margin-bottom: 0;
+  line-height: 1.65;
+}
+.prediction strong,
+.prediction svg {
+  color: var(--blue);
+}
+.prediction svg {
+  display: inline;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.study-label {
+  line-height: 1.6;
+}
+.study-index svg {
+  color: var(--teal);
+}
+.study-index a:hover {
+  background: var(--faint);
+}
+.study-content .equation {
+  padding-block: 12px;
+}
+.study-derivation {
+  border-top: 1px solid var(--line);
+  padding-block: 14px;
+}
+.study-derivation summary {
+  color: var(--blue);
+  font-weight: 500;
+  line-height: 1.65;
+  cursor: pointer;
+}
+.study-content .apply-study {
+  border-top: 1px solid var(--line);
+  padding-block: 18px;
+  line-height: 1.65;
+}
+.apply-study svg:last-child {
+  margin-left: auto;
+}
+.study-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.study-step .primary {
+  margin-left: auto;
+}
+.concept-slider {
+  font-weight: 550;
+  font-size: 14px;
+  color: var(--text);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  padding: 14px 18px 8px;
+  background: var(--faint);
+  border-bottom: 1px solid var(--line);
+}
+.concept-slider output {
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+.concept-slider input {
+  grid-column: 1/-1;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  cursor: pointer;
+}
+.sphere-duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: center;
+  margin-block: 12px;
+}
+.sphere-duo > div {
+  padding: 0 12px;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  font-size: 14px;
+}
+.sphere-duo > div + div {
+  border-left: 1px solid var(--line);
+}
+.sphere-duo .spin-odds {
+  width: 100%;
+  margin-top: 6px;
+}
+.sphere-duo .state-data {
+  justify-items: center;
+  gap: 4px;
+}
+.joint-odds {
+  margin: 12px 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.joint-odds > div {
+  display: grid;
+  gap: 12px;
+  align-items: center;
+  grid-template-columns: auto minmax(30px, 1fr) 50px;
+  padding: 3px 0;
+}
+.joint-odds strong {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.joint-odds .track > div {
+  color: var(--blue);
+}
+@container (max-width:420px) {
+  .foundations .bloch-pair {
+    padding: 6px 10px 10px;
+    gap: 8px;
+  }
+  .foundations .spin-info {
+    font-size: 13px;
+  }
+  .sphere-duo > div {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  .sphere-duo .density-matrix {
+    font-size: 12px;
+    gap: 3px 5px;
+    padding: 3px 7px;
+  }
+  .sphere-duo .spin-probability {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .sphere-duo .spin-probability b {
+    font-size: 12px;
+  }
+  .sphere-duo .sphere-names {
+    font-size: 19px;
+  }
+  .foundations .trial-note,
+  .concept-slider {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+}
+
+@media (min-width: 851px) {
+  .foundations .lab-rail {
+    max-height: calc(100dvh - 36px);
+    overflow-y: auto;
+  }
+}
+@media (max-width: 850px) {
+  .study-index {
+    display: none;
+  }
+  .study-lab .study-title {
+    font-size: 19px;
+  }
+  .study-question {
+    margin: 6px 0;
+  }
+}
+@media (max-width: 480px), (horizontal-viewport-segments: 2) {
+  .foundations {
+    --reading-size: 14px;
+  }
+  .try-it,
+  .prediction,
+  .study-content {
+    padding: 14px;
+  }
+  .prediction h2,
+  .study-content h2 {
+    font-size: 16px;
+  }
+  .study-content .equation {
+    padding: 7px 3px;
+  }
+  .study-step {
+    flex-wrap: wrap;
+  }
+}
+@media (horizontal-viewport-segments: 2) {
+  .study-lab {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .foundations > .lab-main {
+    display: contents;
+  }
+  .prediction {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .study-bench {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .study-content {
+    grid-column: 2;
+    grid-row: 1/4;
+  }
+  .study-index {
+    display: none;
+  }
+}

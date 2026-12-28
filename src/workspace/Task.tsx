@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Difficulty, Star } from "../components/Common";
 import { Formula } from "../components/Formula";
 import { useLanguage } from "../language";
+import { TaskStudies } from "../learning/StudyLinks";
 import { numberOf } from "../problems";
 import { program, type Problem, type ProblemText } from "../problems/model";
 import { BasisDemo } from "./BasisDemo";
@@ -24,6 +25,7 @@ function Concept({ copy, problem }: { copy: ProblemText; problem?: Problem }) {
         <FlaskConical />
         <LessonText>{question}</LessonText>
       </h3>
+      {problem && <TaskStudies exercise={problem.id} />}
       {problem && (
         <p className="experiment">
           <strong>{t("验证", "Verify")}</strong>{" "}
