@@ -1,0 +1,384 @@
+.bloch-globe {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  max-width: 310px;
+  margin-inline: auto;
+}
+.bloch-globe > svg {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  border-radius: var(--radius-control);
+}
+.bloch-globe > svg:active {
+  cursor: grabbing;
+}
+.globe-shell {
+  stroke: color-mix(in srgb, var(--blue) 36%, var(--line));
+  stroke-width: 1.1;
+}
+.bloch-globe .near,
+.bloch-globe .far,
+.bloch-globe .cartesian {
+  stroke: var(--blue);
+  stroke-width: 0.8;
+  fill: none;
+}
+.bloch-globe .near {
+  stroke-opacity: 0.21;
+}
+.bloch-globe .far {
+  stroke-opacity: 0.16;
+  stroke-dasharray: 2 4;
+}
+.bloch-globe .equator {
+  stroke-width: 1.4;
+  stroke-opacity: 0.42;
+}
+.bloch-globe .cartesian {
+  stroke: var(--text);
+  stroke-opacity: 0.5;
+  stroke-dasharray: 3 3;
+  stroke-width: 1;
+}
+.sphere-names {
+  font-family: var(--font-code);
+  font-size: 16px;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.spin-axis {
+  stroke: var(--gold);
+  stroke-dasharray: 5 3;
+  stroke-width: 2.1;
+}
+.spin-path {
+  stroke: var(--teal);
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+.spin-path.faint {
+  stroke-dasharray: 3 5;
+  opacity: 0.5;
+}
+.spin-start {
+  stroke: var(--teal);
+  fill: var(--panel);
+  stroke-width: 2;
+}
+.vector-base,
+.vector-tip {
+  fill: var(--blue);
+}
+.vector-stem {
+  stroke: var(--blue);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.reset-view {
+  position: absolute;
+  right: 0;
+  top: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.bloch-panel {
+  container-type: inline-size;
+}
+.bloch-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(154px, 0.78fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 6px;
+}
+.spin-info {
+  font-size: 13px;
+  color: var(--text);
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.spin-info strong {
+  color: var(--ink);
+}
+.column-vector,
+.density-matrix {
+  position: relative;
+  display: grid;
+  width: fit-content;
+  text-align: center;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 3px 10px;
+  line-height: 1.3;
+  font-family: var(--font-code);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  overflow-wrap: normal;
+  color: var(--ink);
+}
+.column-vector {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 6px;
+  margin: 0;
+  padding-inline: 0;
+}
+.column-vector dt {
+  font-size: 0.9em;
+  color: var(--text);
+}
+.column-vector dd {
+  margin: 0;
+  padding-inline: 9px;
+}
+.column-vector::before {
+  grid-column: 2;
+}
+.density-matrix {
+  grid-template-columns: repeat(2, 1fr);
+  font-size: 13px;
+}
+.column-vector::before,
+.column-vector::after,
+.density-matrix::before,
+.density-matrix::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 5px;
+  border: 1.5px solid currentColor;
+}
+.column-vector::before,
+.density-matrix::before {
+  left: 0;
+  border-right: 0;
+}
+.column-vector::after,
+.density-matrix::after {
+  right: 0;
+  border-left: 0;
+}
+.state-data {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+.spin-odds {
+  display: grid;
+  gap: 9px;
+}
+.spin-probability {
+  display: grid;
+  align-items: center;
+  gap: 7px;
+  grid-template-columns: auto minmax(16px, 1fr) 4.3em;
+  font-variant-numeric: tabular-nums;
+}
+.spin-probability .mono {
+  white-space: nowrap;
+}
+.spin-probability b {
+  text-align: right;
+  font-weight: 600;
+  color: var(--ink);
+}
+.spin-probability .track {
+  height: 7px;
+}
+.spin-probability .track > div {
+  color: var(--blue);
+}
+.spin-probability + .spin-probability .track > div {
+  color: var(--violet);
+}
+.state-length {
+  font-variant-numeric: tabular-nums;
+}
+.spin-controls {
+  display: grid;
+  grid-template-columns: auto minmax(30px, 1fr) minmax(3.5em, auto);
+  gap: 10px;
+  align-items: center;
+  padding: 0 14px 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+.spin-controls input {
+  width: 100%;
+  margin: 0;
+  min-width: 0;
+  height: 32px;
+  cursor: pointer;
+}
+.spin-controls output {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.spin-controls button {
+  font-weight: 500;
+  min-height: 36px;
+}
+.spin-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  color: var(--text);
+  padding: 0 10px 8px;
+  font-size: 12px;
+}
+.coordinates {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  margin-left: 4px;
+}
+.spin-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.spin-legend > span::before {
+  content: "";
+  width: 14px;
+  border-block-start: 2px solid var(--blue);
+}
+.spin-legend > .axis-label::before {
+  border-color: var(--gold);
+  border-style: dashed;
+  border-width: 2px 0 0;
+}
+.spin-legend > .path-label::before {
+  border-color: var(--teal);
+}
+.spin-legend > span:first-child {
+  justify-content: center;
+}
+@container (max-width: 460px) {
+  .spin-legend > span:first-child:not(:only-child) {
+    flex-basis: 100%;
+  }
+}
+@container (min-width:354px) and (max-width:614px) {
+  .bloch-pair .column-vector {
+    font-size: 13px;
+  }
+  .spin-info .density-matrix {
+    font-size: 12px;
+    line-height: 1.25;
+    column-gap: 6px;
+    padding-inline: 7px;
+  }
+  .spin-info:has(.density-matrix) .state-data {
+    grid-template-rows: auto minmax(5.9em, auto) auto;
+    align-items: center;
+  }
+}
+@container (max-width:353px) {
+  .bloch-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 5px 10px 12px;
+  }
+  .bloch-globe {
+    max-width: 222px;
+  }
+  .spin-info {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+  }
+  .spin-info:has(.density-matrix) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .spin-info:has(.density-matrix) .state-data {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 10px;
+  }
+  .spin-info .density-matrix {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+    font-size: 12px;
+    padding-inline: 7px;
+    column-gap: 8px;
+  }
+  .spin-info .state-length {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .spin-probability {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .spin-controls {
+    padding-inline: 8px;
+    gap: 5px;
+  }
+  .spin-controls .link {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .state-data,
+  .column-vector {
+    font-size: 12px;
+  }
+}
+@container (max-width: 288px) {
+  .spin-info {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .state-data:has(.column-vector) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+.matrix-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  min-height: 30px;
+  color: var(--ink);
+  text-align: left;
+}
+.matrix-mode span {
+  font-size: 16px;
+  color: var(--blue);
+}
+.orbit-stops {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  margin: 0 10px 10px;
+  flex-wrap: wrap;
+}
+.orbit-stops button {
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: var(--radius-control);
+  color: var(--text);
+}
+.orbit-stops button[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--soft);
+  font-weight: 600;
+}
