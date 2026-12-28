@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight, Dices } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "../language";
 import { compileInput } from "../problems/judge";
+import { bloch } from "../quantum/bloch";
 import { execute, simulateCompiled, simulator } from "../quantum/device";
 import {
   gates,
@@ -12,6 +13,7 @@ import {
 } from "../quantum/gates";
 import { probability, type State } from "../quantum/simulator";
 import { amplitude, decimal } from "./amplitude";
+import { BlochPanel } from "./BlochPanel";
 import "./trace.css";
 
 function GateSymbol({ op }: { op: Operation }) {
@@ -94,6 +96,41 @@ function GateSymbol({ op }: { op: Operation }) {
   );
 }
 
+function QubitView({ state, width }: { state: State; width: number }) {
+  const { t } = useLanguage();
+  const [wire, setWire] = useState(0);
+  const vector = bloch(state, wire);
+  return (
+    <details className="trace-qubit">
+      <summary>{t("布洛赫球", "Bloch sphere")}</summary>
+      {width > 1 && (
+        <label className="row">
+          {t("查看量子比特", "Inspect qubit")}
+          <select
+            className="mono"
+            value={wire}
+            onChange={(e) => setWire(Number(e.target.value))}
+          >
+            {Array.from({ length: width }, (_, q) => (
+              <option key={q} value={q}>
+                q{q}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      <BlochPanel vector={vector} state={width === 1 ? state : undefined} />
+      {width > 1 && (
+        <small>
+          {t(
+            "单个量子比特的状态不足以确定它和其他量子比特的关联。联合态的振幅保留了这些信息。",
+            "A single qubit’s state does not determine its correlations with other qubits. The joint state amplitudes retain that information.",
+          )}
+        </small>
+      )}
+    </details>
+  );
+}
 interface Props {
   circuit: Circuit;
   basis?: number;
@@ -306,6 +343,7 @@ export function Trace({
           </tbody>
         </table>
       </div>
+      <QubitView width={width} state={state} />
     </div>
   );
 }

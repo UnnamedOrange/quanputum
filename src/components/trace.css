@@ -113,3 +113,31 @@
     height: 24px;
   }
 }
+
+.trace-qubit {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--text);
+}
+.trace-qubit summary {
+  padding: 10px 0 0;
+  color: var(--blue);
+  font-weight: 550;
+}
+.trace-qubit label {
+  padding-top: 10px;
+  justify-content: flex-start;
+}
+.trace-qubit .bloch-panel {
+  max-width: 465px;
+  margin: auto;
+}
+.trace-qubit .bloch-globe {
+  max-width: 210px;
+}
+.trace-qubit small {
+  display: block;
+  font-size: 13px;
+  line-height: 1.65;
+}
