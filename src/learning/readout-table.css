@@ -1,0 +1,179 @@
+.position-map {
+  margin: 0;
+  min-width: 0;
+  container-type: inline-size;
+  color: var(--text);
+  font-size: 14px;
+}
+.map-frame {
+  --cell: min(25cqi, 94px);
+  position: relative;
+  width: calc(4 * var(--cell));
+  margin-inline: auto;
+}
+.map-frame table {
+  width: 100%;
+  table-layout: fixed;
+  text-align: center;
+  line-height: 1.4;
+  border-spacing: 0;
+  border-collapse: separate;
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  background: var(--faint);
+}
+.map-frame .map-y-title {
+  width: var(--cell);
+}
+.map-frame th {
+  font-weight: 500;
+  text-align: center;
+}
+.map-frame thead tr:first-child th {
+  color: var(--ink);
+  font-weight: 600;
+}
+.map-frame thead b {
+  white-space: nowrap;
+  color: var(--text);
+  margin-left: 6px;
+}
+.map-frame .map-y-title b {
+  display: block;
+  margin: 2px 0;
+}
+.map-frame th .mono {
+  display: block;
+  font-size: 15px;
+  margin: 2px 0 0;
+}
+/* Keep the first row of buttons at the same height when the column labels appear. */
+.map-frame thead tr:first-child {
+  height: 32px;
+}
+.map-frame thead tr:last-child {
+  height: 52px;
+}
+.position-map[data-step="row"] thead tr:only-child {
+  height: 84px;
+}
+.map-frame tbody tr {
+  height: var(--cell);
+}
+.map-frame th,
+.map-frame td {
+  padding: 0;
+}
+.map-frame tbody td {
+  box-shadow: inset 1px 1px 0 var(--line);
+  background: var(--panel);
+}
+.map-frame tbody tr:last-child td {
+  border-bottom: 1px solid var(--line);
+}
+.map-frame tbody td:last-child {
+  border-right: 1px solid var(--line);
+}
+.map-frame .map-row > * {
+  background: var(--soft);
+}
+.map-frame .map-column {
+  background: color-mix(in srgb, var(--green) 8%, var(--panel));
+}
+.map-frame .map-row .map-column {
+  background: color-mix(in srgb, var(--blue) 14%, var(--panel));
+}
+.map-frame .map-row th {
+  color: var(--blue);
+  font-weight: 600;
+}
+.map-frame th.map-column {
+  color: var(--green);
+  font-weight: 600;
+}
+.map-options {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.map-options button {
+  position: relative;
+  z-index: 1;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  padding: 7px 8px;
+  min-height: 36px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.map-options button:hover {
+  border-color: var(--blue);
+}
+.map-options button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.map-frame .state-plane {
+  position: absolute;
+  inset: auto 0 0 auto;
+  width: calc(3 * var(--cell));
+}
+.position-map[data-step="point"] .map-options button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: none;
+  border: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.map-dot {
+  display: block;
+  background: var(--panel);
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+  width: 11px;
+  height: 11px;
+}
+.map-options button:hover .map-dot {
+  border-color: var(--blue);
+}
+.map-options button[aria-pressed="true"] .map-dot {
+  width: 16px;
+  height: 16px;
+  border-color: var(--panel);
+  box-shadow: 0 0 0 2px var(--blue);
+  background: var(--blue);
+}
+.position-map figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 14px;
+  min-height: 24px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--blue);
+  font-weight: 600;
+}
+@container (max-width:350px) {
+  .map-options button {
+    font-size: 12px;
+    padding: 6px 4px;
+  }
+  .map-frame th {
+    font-size: 12px;
+  }
+  .map-frame th .mono {
+    font-size: 14px;
+  }
+  .map-frame thead b {
+    margin-left: 4px;
+  }
+}

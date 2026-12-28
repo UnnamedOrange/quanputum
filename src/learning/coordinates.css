@@ -1,0 +1,185 @@
+.coordinate-meter,
+.coordinate-demo {
+  padding: 16px 18px;
+}
+.coordinate-meter {
+  border-bottom: 1px solid var(--line);
+}
+.coordinate-meter h3,
+.coordinate-demo h3 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.coordinate-meter .row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.coordinate-readings {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.coordinate-readings > div {
+  background: var(--faint);
+  border-radius: var(--radius-control);
+  text-align: center;
+  padding: 10px;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-items: center;
+  color: var(--text);
+  gap: 4px;
+  font-size: 14px;
+}
+.reading-circuit {
+  font-family: var(--font-code);
+  font-size: 13px;
+}
+.reading-circuit b {
+  color: var(--blue);
+}
+.coordinate-readings strong {
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  min-height: 26px;
+}
+.coordinate-readings strong span {
+  white-space: nowrap;
+}
+.map-steps .trial-choices {
+  justify-content: center;
+  gap: 12px;
+}
+.map-steps .trial-choices > div {
+  gap: 8px;
+}
+.map-steps button {
+  padding-inline: 16px;
+}
+.map-work {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.map-instructions {
+  align-self: center;
+  min-width: 0;
+}
+.map-guide p {
+  color: var(--text);
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.reading-axis {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--text);
+  padding: 10px 0;
+  border-block: 1px solid var(--line);
+  margin-top: 12px;
+}
+.reading-axis + .reading-axis {
+  margin-top: 0;
+  border-top: 0;
+}
+.reading-axis .row {
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.reading-axis svg.lucide {
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+}
+.reading-axis strong,
+.axis-calculation output {
+  color: var(--blue);
+  font-weight: 600;
+}
+.reading-axis[data-axis="x"] strong,
+.reading-axis[data-axis="x"] output {
+  color: var(--green);
+}
+.axis-calculation {
+  color: var(--ink);
+  font-size: 15px;
+}
+.axis-calculation b {
+  font-weight: 500;
+}
+.map-advance {
+  margin-top: 14px;
+  line-height: 1.5;
+  text-align: start;
+  min-height: 36px;
+}
+@container (max-width:640px) {
+  .map-work {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .position-map {
+    width: min(100%, 364px);
+    justify-self: center;
+  }
+  .map-advance {
+    margin-top: 8px;
+  }
+  .map-steps .trial-choices {
+    gap: 6px;
+  }
+  .map-steps .trial-choices > div {
+    gap: 5px;
+  }
+  .map-steps button {
+    padding-inline: 10px;
+  }
+}
+@container (max-width:550px) {
+  .coordinate-demo,
+  .coordinate-meter {
+    padding: 12px;
+  }
+  .coordinate-readings {
+    gap: 6px;
+  }
+  .coordinate-readings > div {
+    padding: 8px 5px;
+    font-size: 13px;
+  }
+  .coordinate-readings strong {
+    font-size: 14px;
+    gap: 2px 9px;
+  }
+}
+@container (max-width:365px) {
+  .coordinate-readings strong {
+    font-size: 13px;
+    gap: 2px 6px;
+  }
+  .coordinate-meter .shot,
+  .map-steps button {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  .map-steps .trial-choices > span {
+    display: none;
+  }
+  .reading-axis .row {
+    font-size: 13px;
+    gap: 4px;
+  }
+}

@@ -1,0 +1,65 @@
+.state-plane {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--muted);
+  pointer-events: none;
+}
+.state-plane text {
+  font: 18px var(--font-code);
+  text-anchor: middle;
+  fill: var(--text);
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 3px;
+}
+.vector-plot {
+  width: 100%;
+  max-width: 255px;
+  margin: auto;
+}
+.vector-plot .bloch-globe {
+  display: grid;
+  align-items: center;
+  aspect-ratio: 1;
+}
+.vector-plot figcaption {
+  text-align: center;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 600;
+}
+.unit-marks {
+  stroke: var(--muted);
+  stroke-width: 2;
+  fill: var(--panel);
+}
+.vector-guides {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.7;
+  stroke-dasharray: 5 4;
+}
+.vector-settings {
+  fill: var(--blue);
+  opacity: 0.58;
+}
+.vector-point {
+  fill: var(--blue);
+  stroke: var(--panel);
+  stroke-width: 2;
+}
+.vector-purpose {
+  padding: 12px 18px 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text);
+}
+@container (max-width:440px) {
+  .vector-purpose {
+    padding: 10px 12px 0;
+  }
+  .vector-plot {
+    max-width: 220px;
+  }
+}
