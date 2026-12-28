@@ -1,0 +1,123 @@
+.gate-demo {
+  container-type: inline-size;
+  margin-block: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+.gate-demo summary {
+  color: var(--blue);
+  background: var(--faint);
+  font-weight: 550;
+  padding: 12px 14px;
+}
+.gate-demo summary:focus-visible {
+  outline-offset: -3px;
+}
+.gate-input {
+  flex-wrap: wrap;
+  padding: 12px;
+  gap: 8px;
+}
+.gate-input label.row {
+  margin: 0;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.gate-input .mono {
+  font-size: 13px;
+  color: var(--text);
+}
+.gate-input select {
+  font-family: var(--font-code);
+  padding: 6px 8px;
+}
+.gate-angle {
+  display: grid;
+  grid-template-columns: 1em minmax(0, 1fr) 4.75em;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 14px;
+}
+.statement label.gate-angle {
+  margin-top: 2px;
+}
+.gate-angle input {
+  min-width: 0;
+  width: 100%;
+  height: 30px;
+  accent-color: var(--blue);
+}
+.gate-angle output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.restore-angles {
+  margin: 8px 14px 14px auto;
+  font-size: 13px;
+}
+.restore-angles:disabled {
+  color: var(--muted);
+  opacity: 1;
+}
+.gate-comparison th,
+.gate-comparison td {
+  padding: 7px 8px;
+  font-size: 13px;
+  text-align: center;
+  font-weight: 500;
+}
+.gate-comparison tbody th {
+  background: none;
+  color: var(--ink);
+}
+.gate-comparison tbody tr:last-child th {
+  border-bottom: 0;
+}
+.gate-comparison td {
+  width: 40%;
+  color: var(--text);
+}
+.gate-comparison td:last-child {
+  color: var(--blue);
+}
+.gate-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.gate-value svg {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+.gate-value div {
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+.gate-value small {
+  display: block;
+  font-size: 12px;
+  color: var(--text);
+}
+.gate-caption {
+  caption-side: bottom;
+  text-align: start;
+  font-size: 13px;
+  padding: 12px 14px;
+  color: var(--text);
+  background: var(--faint);
+  line-height: 1.65;
+}
+@container (max-width:370px) {
+  .gate-value {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .gate-comparison td,
+  .gate-comparison th {
+    font-size: 12px;
+    padding: 6px 4px;
+  }
+}

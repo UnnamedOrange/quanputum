@@ -1,0 +1,220 @@
+.discovery {
+  container-type: inline-size;
+  margin: 12px 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+}
+.trial-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text);
+  gap: 6px 8px;
+  padding: 11px 14px;
+  background: var(--faint);
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
+}
+.trial-heading strong {
+  color: var(--ink);
+}
+.trial-choices,
+.trial-choices > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 13px;
+}
+.trial-choices > span {
+  color: var(--text);
+  margin-inline-end: 4px;
+}
+.trial-choices button,
+.shot {
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  font-weight: 550;
+  min-height: 34px;
+  min-width: 34px;
+  padding: 5px 10px;
+  text-align: center;
+  line-height: 1.35;
+}
+.trial-choices button[aria-pressed="true"] {
+  border-color: var(--blue);
+  background: var(--soft);
+  color: var(--blue);
+}
+.trial-choices button:hover,
+.shot:hover {
+  border-color: var(--blue);
+}
+.trial-tools {
+  display: grid;
+  gap: 7px;
+  padding: 10px 12px 0;
+}
+.trial-note {
+  display: block;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.7;
+  padding: 10px 14px;
+  background: var(--faint);
+  border-radius: 0 0 var(--radius-control) var(--radius-control);
+}
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--text);
+}
+.samples .row {
+  gap: 6px;
+}
+.sample-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+}
+.sample-counts .mono {
+  color: var(--blue);
+}
+.derivation {
+  margin: 12px 0;
+  color: var(--text);
+}
+.derivation > summary {
+  color: var(--blue);
+  font-weight: 550;
+  line-height: 1.8;
+}
+.derivation[open] summary {
+  margin-bottom: 10px;
+}
+@container (max-width:349px) {
+  .trial-heading,
+  .trial-tools,
+  .trial-note,
+  .samples {
+    padding-inline: 9px;
+  }
+  .trial-choices button,
+  .shot {
+    padding: 6px 9px;
+  }
+}
+@media (pointer: coarse) {
+  .trial-choices button,
+  .shot {
+    min-height: 39px;
+    min-width: 39px;
+  }
+}
+
+.interference .trial-heading label {
+  margin: 0;
+  flex-wrap: wrap;
+}
+.contributions {
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  color: var(--text);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.contributions .mono {
+  color: var(--ink);
+  white-space: nowrap;
+}
+@container (max-width:440px) {
+  .contributions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  }
+  .contributions > span:first-child {
+    grid-column: 1 / -1;
+  }
+}
+.register {
+  margin-block: 12px 0;
+  table-layout: fixed;
+  font-size: 13px;
+}
+.register th,
+.register td {
+  padding: 6px 1px;
+  text-align: center;
+}
+.register th:first-child {
+  width: 17%;
+}
+.register th[scope="row"] {
+  background: transparent;
+  font-weight: 500;
+  color: var(--text);
+}
+.register tr:last-child th {
+  border-bottom: 0;
+}
+.register td span {
+  display: inline-grid;
+  place-content: center;
+  background: var(--faint);
+  min-width: 26px;
+  min-height: 28px;
+  font: 600 15px var(--font-code);
+  border-radius: 5px;
+}
+.register .changed {
+  color: var(--blue);
+  background: var(--soft);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.explore .gate-comparison {
+  margin-top: 10px;
+}
+.explore .trial-heading {
+  font-size: 13px;
+}
+.trial-choices > div {
+  min-width: 0;
+}
+.explore .trial-choices > div {
+  flex: 1 1 80%;
+}
+.explore .trial-choices button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.explore .gate-input label.row {
+  margin: 0;
+}
+.explore .gate-input select {
+  max-width: 100%;
+}
+@container (max-width:380px) {
+  .explore .trial-choices {
+    display: grid;
+    gap: 6px;
+  }
+  .register td span {
+    min-width: 23px;
+    min-height: 26px;
+  }
+}
