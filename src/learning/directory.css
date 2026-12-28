@@ -1,0 +1,115 @@
+.directory-resume {
+  border-inline-start: 3px solid var(--blue);
+  padding: 14px 22px;
+  gap: 12px 22px;
+  flex-wrap: wrap;
+}
+.directory-resume span {
+  font-size: 13px;
+  color: var(--text);
+  gap: 7px;
+}
+.directory-resume span svg {
+  color: var(--blue);
+}
+.experiment-stage h2 {
+  margin: 28px 0 12px;
+  font-size: 18px;
+  scroll-margin-top: 90px;
+}
+.experiment-stage h2 span,
+.experiment-stage h3 span {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+  margin-inline-end: 12px;
+}
+.experiment-stage h3 {
+  padding: 16px 22px 6px;
+  font-size: 16px;
+}
+.experiment-stage .panel section {
+  padding-bottom: 9px;
+}
+.experiment-stage .panel section + section {
+  border-top: 1px solid var(--line);
+}
+.directory-entry {
+  padding-inline: 22px;
+}
+.directory-exercise {
+  min-height: 44px;
+  font-size: 15px;
+  line-height: 1.5;
+  gap: 12px;
+  font-weight: 550;
+  padding-block: 8px;
+}
+.directory-exercise .mono {
+  color: var(--muted);
+  font-size: 13px;
+}
+.directory-exercise svg.lucide {
+  margin-inline-start: auto;
+  width: 15px;
+  color: var(--muted);
+}
+.directory-entry .study-links {
+  padding-inline-start: 34px;
+}
+.directory-entry + .directory-entry {
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 850px) {
+  .directory-nav .lab-list {
+    display: flex;
+    gap: 2px 6px;
+    flex-wrap: wrap;
+  }
+  .directory-nav .lab-list button,
+  .directory-nav .lab-list a {
+    min-height: 35px;
+    width: auto;
+    font-size: 13px;
+    padding: 6px;
+    margin: 0;
+    border: 0;
+  }
+  .directory-nav small {
+    display: none;
+  }
+}
+@media (max-width: 520px), (horizontal-viewport-segments: 2) {
+  .directory-entry {
+    padding-inline: 12px;
+  }
+  .directory-exercise {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .directory-entry .study-links {
+    font-size: 13px;
+    padding-inline-start: 18px;
+  }
+  .directory-resume {
+    padding: 14px;
+  }
+  .experiment-stage h3 {
+    padding: 14px 12px 6px;
+  }
+  .experiment-stage h2 {
+    font-size: 16px;
+  }
+}
+@media (horizontal-viewport-segments: 2) {
+  .directory-nav .lab-list {
+    display: grid;
+  }
+  .directory-nav .lab-list button {
+    width: 100%;
+  }
+  .directory-nav small {
+    display: block;
+  }
+}
