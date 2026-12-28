@@ -49,3 +49,20 @@ test("problem links carry the problem ID and select the library", () => {
   ])
     assert.equal(resolveRoute(invalid), undefined, invalid);
 });
+
+test("guided experiments keep the lab active", () => {
+  const route = detailPath("learn", "mixture");
+  assert.equal(route, "#/learn/mixture");
+  assert.deepEqual(resolveRoute(route), { section: paths.lab, id: "mixture" });
+  assert.equal(resolveRoute("#/learn/mixture/extra"), undefined);
+});
+
+test("the guided experiment directory shares the lab navigation", () => {
+  const url = detailPath("lab", "experiments");
+  assert.equal(url, "#/lab/experiments");
+  assert.deepEqual(resolveRoute(url), {
+    section: paths.lab,
+    id: "experiments",
+  });
+  assert.equal(resolveRoute(url + "/more"), undefined);
+});
