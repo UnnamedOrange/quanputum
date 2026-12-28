@@ -2,12 +2,15 @@ export const paths = {
   home: "#/",
   guide: "#/docs",
   settings: "#/settings",
+  lab: "#/lab",
   problems: "#/problems",
 } as const;
 
 type Section = (typeof paths)[keyof typeof paths];
 
 const parents = {
+  learn: paths.lab,
+  lab: paths.lab,
   problem: paths.problems,
 } as const satisfies Record<string, Section>;
 
